@@ -8,4 +8,11 @@ def read_file_chunk(_filename, _chunk, _size=CHUNK_SIZE):
         f.seek(_offset)
         data = f.read(_size)
     
+    if len(data) == 0:
+        return None
+
     return data
+
+
+if __name__ == "__main__":
+    print(read_file_chunk('resources/firmwares/simple_ota.bin', 100))
